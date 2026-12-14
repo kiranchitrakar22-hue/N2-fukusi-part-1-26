@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JLPT N2 Adverbs Quiz App — KIRAN SENSEI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-jp { font-family: 'Noto Sans JP', 'Inter', sans-serif; }
+    .font-ne { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <!-- Password Lock Overlay -->
+  <div id="lockScreen" class="fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl text-center">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-2xl overflow-hidden bg-[#161B33] border border-slate-200 shadow-sm">
+        <img
+          src="logo New.jpg"
+          alt="KIRAN SENSEI Logo"
+          class="w-full h-full object-cover"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+        />
+        <svg
+          viewBox="0 0 200 200"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="KIRAN SENSEI"
+          class="hidden w-full h-full"
+        >
+          <rect width="200" height="200" fill="#161B33" />
+          <circle cx="75" cy="74" r="43" fill="#9E1B32" />
+          <text x="102" y="71" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="27" font-weight="500" letter-spacing="1">KIRAN</text>
+          <text x="102" y="102" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="27" font-weight="500" letter-spacing="1">SENSEI</text>
+          <path d="M16 161 Q54 148 72 128 L84 128 Q104 148 140 164 Q100 154 78 134 Q56 154 16 161 Z" fill="#FFFFFF" />
+          <path d="M72 128 L84 128 L92 142 L83 137 L78 143 L73 136 L65 141 Z" fill="#FFFFFF" />
+          <path d="M131 127 Q156 132 181 127 L177 134 Q156 138 135 134 Z" fill="#FFFFFF" />
+          <rect x="137" y="140" width="38" height="4" fill="#FFFFFF" />
+          <rect x="142" y="133" width="5" height="32" fill="#FFFFFF" />
+          <rect x="165" y="133" width="5" height="32" fill="#FFFFFF" />
+          <rect x="154" y="134" width="4" height="7" fill="#FFFFFF" />
+          <path d="M16 168 Q100 160 184 168 Q100 166 16 168 Z" fill="#FFFFFF" />
+        </svg>
+      </div>
+      <h2 class="text-lg font-bold text-slate-900">Quiz Locked</h2>
+      <p class="text-xs text-slate-500 mt-1 mb-4 font-ne">क्विज खोल्न पासवर्ड हाल्नुहोस्</p>
+      <form id="unlockForm" class="space-y-3 text-left">
+        <div class="relative">
+          <input
+            id="passwordInput"
+            type="password"
+            autocomplete="off"
+            placeholder="Enter password"
+            class="w-full px-3.5 py-2.5 pr-16 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <button
+            id="togglePasswordBtn"
+            type="button"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 cursor-pointer"
+          >
+            Show
+          </button>
+        </div>
+        <p id="passwordError" class="hidden text-xs font-medium text-rose-600">
+          Incorrect password. Please try again.
+        </p>
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Unlock Quiz
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main responsive wrapper -->
+  <div id="appWrapper" class="hidden w-full max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
+    <!-- Top Header & Controls -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm mb-4 sm:mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl overflow-hidden bg-[#161B33] border border-slate-200 shadow-sm">
+            <img
+              src="logo New.jpg"
+              alt="KIRAN SENSEI Logo"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg
+              viewBox="0 0 200 200"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="KIRAN SENSEI"
+              class="hidden w-full h-full"
+            >
+              <rect width="200" height="200" fill="#161B33" />
+              <circle cx="75" cy="74" r="43" fill="#9E1B32" />
+              <text x="102" y="71" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="27" font-weight="500" letter-spacing="1">KIRAN</text>
+              <text x="102" y="102" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="27" font-weight="500" letter-spacing="1">SENSEI</text>
+              <path d="M16 161 Q54 148 72 128 L84 128 Q104 148 140 164 Q100 154 78 134 Q56 154 16 161 Z" fill="#FFFFFF" />
+              <path d="M72 128 L84 128 L92 142 L83 137 L78 143 L73 136 L65 141 Z" fill="#FFFFFF" />
+              <path d="M131 127 Q156 132 181 127 L177 134 Q156 138 135 134 Z" fill="#FFFFFF" />
+              <rect x="137" y="140" width="38" height="4" fill="#FFFFFF" />
+              <rect x="142" y="133" width="5" height="32" fill="#FFFFFF" />
+              <rect x="165" y="133" width="5" height="32" fill="#FFFFFF" />
+              <rect x="154" y="134" width="4" height="7" fill="#FFFFFF" />
+              <path d="M16 168 Q100 160 184 168 Q100 166 16 168 Z" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 mb-1">
+              JLPT N2 · 26 Adverbs
+            </span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              N2 副詞マスター (100問)
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="toggleFuriganaBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-medium text-slate-700 transition cursor-pointer"
+          >
+            Furigana: ON
+          </button>
+          <button
+            id="toggleGlossaryBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-medium text-slate-700 transition cursor-pointer"
+          >
+            26 Adverbs List
+          </button>
+          <button
+            id="resetBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm font-medium text-rose-700 transition cursor-pointer"
+          >
+            Reset
+          </button>
+          <button
+            id="lockBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-medium text-white transition cursor-pointer"
+          >
+            Lock
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter & Progress Controls -->
+      <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="adverbFilter" class="text-xs font-medium text-slate-500">Filter:</label>
+          <select
+            id="adverbFilter"
+            class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="ALL">All 100 Questions</option>
+          </select>
+          <button
+            id="shuffleBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition cursor-pointer"
+          >
+            Shuffle
+          </button>
+        </div>
+
+        <!-- Live Scoreboard -->
+        <div class="flex items-center gap-2 text-xs sm:text-sm">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium" id="progressStat">1 / 100</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold" id="correctStat">✓ 0</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-semibold" id="wrongStat">✗ 0</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
+        <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 1%"></div>
+      </div>
+    </header>
+
+    <!-- Optional Collapsible 26-Adverb Reference Sheet -->
+    <section id="glossaryPanel" class="hidden bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm mb-4 sm:mb-6">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm sm:text-base font-bold text-slate-900">26 JLPT N2 Adverbs Reference</h2>
+        <button
+          id="closeGlossaryBtn"
+          type="button"
+          class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+      <div id="glossaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-1"></div>
+    </section>
+
+    <!-- Main Quiz Card -->
+    <main id="quizCard" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-7 shadow-sm">
+      <!-- Question Meta -->
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span id="questionBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+          Question 1 of 100
+        </span>
+        <span id="contextTag" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-medium">
+          日常・ビジネス
+        </span>
+      </div>
+
+      <!-- Japanese Sentence Prompt -->
+      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-6 mb-5">
+        <p id="questionText" class="font-jp text-lg sm:text-2xl leading-relaxed font-medium text-slate-900 break-words"></p>
+      </div>
+
+      <!-- 4 Options Grid -->
+      <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+      <!-- Feedback & Nepali Explanation Box (revealed after selection) -->
+      <div id="feedbackBox" class="hidden rounded-2xl border p-4 sm:p-5 mb-5 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-black/10">
+          <div id="feedbackVerdict" class="text-sm sm:text-base font-bold"></div>
+          <div id="correctAnswerPill" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/80 text-slate-800 w-fit"></div>
+        </div>
+
+        <!-- Sentence Nepali Translation -->
+        <div class="bg-white/90 rounded-xl p-3.5 border border-black/5 mb-3.5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">वाक्यको नेपाली अनुवाद</p>
+          <p id="sentenceNepali" class="font-ne text-sm sm:text-base text-slate-900 leading-relaxed font-medium"></p>
+        </div>
+
+        <!-- All 4 Options Explained in Nepali -->
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-600 mb-2">४ वटै विकल्पको नेपाली व्याख्या</p>
+          <div id="optionExplanations" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <button
+          id="prevBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-medium text-slate-700 transition cursor-pointer"
+        >
+          ← Previous
+        </button>
+
+        <div class="flex items-center gap-2">
+          <label for="jumpInput" class="text-xs text-slate-500 hidden sm:inline">Go to #</label>
+          <input
+            id="jumpInput"
+            type="number"
+            min="1"
+            max="100"
+            placeholder="#"
+            class="w-16 px-2.5 py-2 rounded-xl border border-slate-200 text-center text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <button
+            id="jumpBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-medium text-slate-700 cursor-pointer"
+          >
+            Go
+          </button>
+        </div>
+
+        <button
+          id="nextBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Next →
+        </button>
+      </div>
+    </main>
+
+    <!-- Summary View (shown when user finishes last item or clicks Finish) -->
+    <section id="summaryCard" class="hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm text-center">
+      <h2 class="text-2xl font-bold text-slate-900 mb-2">Session Complete!</h2>
+      <p id="summarySubtitle" class="text-sm sm:text-base text-slate-600 font-ne mb-6"></p>
+      <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="sumTotal" class="text-xl font-bold text-slate-900">100</div>
+          <div class="text-xs text-slate-500">Total</div>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div id="sumCorrect" class="text-xl font-bold text-emerald-700">0</div>
+          <div class="text-xs text-emerald-700">Correct</div>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+          <div id="sumWrong" class="text-xl font-bold text-rose-700">0</div>
+          <div class="text-xs text-rose-700">Wrong</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button
+          id="reviewMissedBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Review Missed / Unanswered
+        </button>
+        <button
+          id="restartAllBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Restart All 100
+        </button>
+      </div>
+    </section>
+
+    <!-- Inline Confirmation Banner (replaces confirm()/alert()) -->
+    <div id="confirmBanner" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-slate-900 text-white rounded-2xl p-4 shadow-xl border border-slate-700">
+      <p id="confirmMessage" class="text-sm mb-3"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancel" type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-medium cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirmOk" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold cursor-pointer">
+          Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete dictionary of all 26 target JLPT N2 adverbs with Nepali nuance and distractor pool
+    const ADVERBS = {
+      1: {
+        id: 1,
+        label: 'あいにく',
+        reading: 'あいにく',
+        en: 'unfortunately / unluckily',
+        ne: 'दुर्भाग्यवश / दुःखको कुरा',
+        usage: 'आशा वा योजना विपरीत नराम्रो संयोग पर्दा प्रयोग हुन्छ।',
+        distractors: [21, 22, 5]
+      },
+      2: {
+        id: 2,
+        label: 'あえて',
+        reading: 'あえて',
+        en: 'dare to / venture to',
+        ne: 'आन्तरिक हिम्मत गरेर / जानीजानी',
+        usage: 'कठिनाइ वा जोखिम थाहा हुँदाहुँदै पनि दृढ निर्णय गरेर काम गर्दा प्रयोग हुन्छ।',
+        distractors: [22, 24, 10]
+      },
+      3: {
+        id: 3,
+        label: '明(あき)らかに',
+        reading: 'あきらかに',
+        en: 'clearly / obviously',
+        ne: 'स्पष्ट रूपमा',
+        usage: 'प्रमाण वा तथ्यका आधारमा शङ्का नहुने गरी प्रस्ट देखिँदा प्रयोग हुन्छ।',
+        distractors: [21, 5, 19]
+      },
+      4: {
+        id: 4,
+        label: '予め(あらかじめ)',
+        reading: 'あらかじめ',
+        en: 'in advance / beforehand',
+        ne: 'पहिले नै / अगाडि नै',
+        usage: 'कुनै काम वा घटना हुनुअघि नै तयारी, सूचना वा व्यवस्था गर्दा प्रयोग हुन्छ।',
+        distractors: [7, 25, 23]
+      },
+      5: {
+        id: 5,
+        label: '案外(あんがい)',
+        reading: 'あんがい',
+        en: 'unexpectedly',
+        ne: 'सोचेभन्दा फरक / अप्रत्याशित',
+        usage: 'पहिलेको अनुमानभन्दा नतिजा फरक (विशेष गरी सजिलो वा राम्रो) निस्कँदा प्रयोग हुन्छ।',
+        distractors: [3, 21, 26]
+      },
+      6: {
+        id: 6,
+        label: 'いきなり',
+        reading: 'いきなり',
+        en: 'suddenly / abruptly',
+        ne: 'अकस्मात् / एक्कासि',
+        usage: 'कुनै पूर्वसूचना वा क्रमबिना नै अचानक काम हुँदा प्रयोग हुन्छ।',
+        distractors: [10, 14, 11]
+      },
+      7: {
+        id: 7,
+        label: 'いずれ',
+        reading: 'いずれ',
+        en: 'eventually / sooner or later',
+        ne: 'कहिले न कहिले / बिस्तारै भविष्यमा',
+        usage: 'ठोस समय नतोकिए पनि भविष्यमा एक दिन पक्कै हुने अर्थमा प्रयोग हुन्छ।',
+        distractors: [18, 4, 20]
+      },
+      8: {
+        id: 8,
+        label: 'いちいち',
+        reading: 'いちいち',
+        en: 'one by one / every single thing',
+        ne: 'एउटा-एउटा गरी / हरेक कुरामा',
+        usage: 'सानातिना हरेक कुरामा ध्यान दिँदा वा झन्झट महसुस हुँदा प्रयोग हुन्छ।',
+        distractors: [11, 10, 25]
+      },
+      9: {
+        id: 9,
+        label: '一段(いちだん)と',
+        reading: 'いちだんと',
+        en: 'even more / much more',
+        ne: 'अझ धेरै / एक तह अझ बढी',
+        usage: 'पहिलेको तुलनामा स्तर, तापक्रम वा गुण स्पष्ट रूपमा एक खुड्किलो माथि जाँदा प्रयोग हुन्छ।',
+        distractors: [12, 10, 17]
+      },
+      10: {
+        id: 10,
+        label: '一気(いっき)に',
+        reading: 'いっきに',
+        en: 'in one breath / at a stretch',
+        ne: 'एकै सासमा / एकै पटकमा',
+        usage: 'बीचमा नरोकिई एउटै वेगमा काम सिध्याउँदा वा परिवर्तन तीव्र हुँदा प्रयोग हुन्छ।',
+        distractors: [11, 6, 9]
+      },
+      11: {
+        id: 11,
+        label: '一斉(いっせい)に',
+        reading: 'いっせいに',
+        en: 'all at once / simultaneously',
+        ne: 'सबै जना एकैसाथ',
+        usage: 'धेरै व्यक्ति वा वस्तुले एउटै समयमा समान क्रिया सुरु गर्दा प्रयोग हुन्छ।',
+        distractors: [10, 8, 6]
+      },
+      12: {
+        id: 12,
+        label: '一層(いっそう)',
+        reading: 'いっそう',
+        en: 'much more / all the more',
+        ne: 'अझ धेरै / झन् बढी',
+        usage: 'कुनै कारण वा परिस्थितिले गर्दा भावना वा प्रयास अझ गहिरो र तीव्र हुँदा प्रयोग हुन्छ।',
+        distractors: [9, 16, 22]
+      },
+      13: {
+        id: 13,
+        label: '一体(いったい)',
+        reading: 'いったい',
+        en: 'what on earth / in the world',
+        ne: 'आखिर / वास्तवमा (प्रश्नमा)',
+        usage: 'आश्चर्य, अन्योल वा जिज्ञासासहित प्रश्नवाचक शब्दसँग जोर दिन प्रयोग हुन्छ।',
+        distractors: [21, 19, 3]
+      },
+      14: {
+        id: 14,
+        label: 'いつのまにか',
+        reading: 'いつのまにか',
+        en: 'before one knows / unnoticed',
+        ne: 'थाहै नपाई / पत्तै नपाई',
+        usage: 'आफूले याद नगर्दै समय बितेर अवस्था परिवर्तन भइसक्दा प्रयोग हुन्छ।',
+        distractors: [6, 15, 7]
+      },
+      15: {
+        id: 15,
+        label: 'いつまでも',
+        reading: 'いつまでも',
+        en: 'forever / indefinitely',
+        ne: 'सधैँभरि / जहिलेसम्म पनि',
+        usage: 'कुनै अवस्था वा भावना लामो समयसम्म नरोकिई चलिरहँदा प्रयोग हुन्छ।',
+        distractors: [20, 14, 7]
+      },
+      16: {
+        id: 16,
+        label: 'いまいち',
+        reading: 'いまいち',
+        en: 'not quite / lacking something',
+        ne: 'अलि नपुगेको / अलिकति कमी भएको',
+        usage: 'दैनिक बोलीचालीमा स्वाद, गुणस्तर वा नतिजा सन्तोषजनक नहुँदा प्रयोग हुन्छ।',
+        distractors: [17, 5, 22]
+      },
+      17: {
+        id: 17,
+        label: '今一(いまひと)つ',
+        reading: 'いまひとつ',
+        en: 'not quite good enough',
+        ne: 'अझै अलिकति नपुगेको / अपूर्ण',
+        usage: 'いまいち भन्दा अलि औपचारिक शैलीमा प्रभाव वा पूर्णतामा कमी जनाउन प्रयोग हुन्छ।',
+        distractors: [16, 12, 9]
+      },
+      18: {
+        id: 18,
+        label: 'いよいよ',
+        reading: 'いよいよ',
+        en: 'finally / at last',
+        ne: 'अन्ततः / आखिरमा (प्रतीक्षापछि)',
+        usage: 'लामो तयारी वा प्रतीक्षापछि मुख्य क्षण नजिक आइपुग्दा प्रयोग हुन्छ।',
+        distractors: [7, 25, 14]
+      },
+      19: {
+        id: 19,
+        label: 'いわば',
+        reading: 'いわば',
+        en: 'so to speak / as it were',
+        ne: 'भन्नुपर्दा / एक प्रकारले',
+        usage: 'कुनै कुरालाई रूपक वा उदाहरणमार्फत सरल रूपमा तुलना गर्दा प्रयोग हुन्छ।',
+        distractors: [24, 3, 13]
+      },
+      20: {
+        id: 20,
+        label: '永久(えいきゅう)に',
+        reading: 'えいきゅうに',
+        en: 'permanently / forever',
+        ne: 'स्थायी रूपमा / सधैँका लागि',
+        usage: 'कहिल्यै अन्त्य नहुने स्थायी अवस्था वा समयको कुरा गर्दा प्रयोग हुन्छ।',
+        distractors: [15, 23, 7]
+      },
+      21: {
+        id: 21,
+        label: 'おそらく',
+        reading: 'おそらく',
+        en: 'probably / perhaps',
+        ne: 'सम्भवतः / सायद',
+        usage: 'तथ्य वा अनुमानका आधारमा उच्च सम्भावना व्यक्त गर्दा प्रयोग हुन्छ।',
+        distractors: [3, 5, 24]
+      },
+      22: {
+        id: 22,
+        label: 'かえって',
+        reading: 'かえって',
+        en: 'on the contrary / rather',
+        ne: 'उल्टो / बरु विपरीत',
+        usage: 'अपेक्षा गरिएको राम्रो परिणामको सट्टा उल्टै नराम्रो वा विपरीत असर पर्दा प्रयोग हुन्छ।',
+        distractors: [2, 1, 5]
+      },
+      23: {
+        id: 23,
+        label: 'かつて',
+        reading: 'かつて',
+        en: 'once / formerly',
+        ne: 'पहिले / कुनै समयमा',
+        usage: 'अतीतको कुनै समयमा अस्तित्वमा रहेको वा घटेको कुरा सम्झँदा प्रयोग हुन्छ।',
+        distractors: [4, 20, 25]
+      },
+      24: {
+        id: 24,
+        label: '仮(かり)に',
+        reading: 'かりに',
+        en: 'temporarily / supposing',
+        ne: 'मानौँ / अस्थायी रूपमा',
+        usage: 'काल्पनिक अवस्था मान्दा (仮に〜としても) वा अस्थायी व्यवस्था गर्दा प्रयोग हुन्छ।',
+        distractors: [19, 2, 21]
+      },
+      25: {
+        id: 25,
+        label: '再度(さいど)',
+        reading: 'さいど',
+        en: 'once again / second time',
+        ne: 'फेरि / दोस्रो पटक',
+        usage: 'औपचारिक भाषामा कुनै जाँच, अनुरोध वा प्रयास दोहोर्‍याएर गर्दा प्रयोग हुन्छ।',
+        distractors: [4, 8, 18]
+      },
+      26: {
+        id: 26,
+        label: 'さすが',
+        reading: 'さすが',
+        en: 'as expected of / truly',
+        ne: 'अपेक्षा गरे अनुसार नै / साँच्चै नै',
+        usage: 'कुनै व्यक्ति वा वस्तुको ख्याति र क्षमता अनुसार उत्कृष्ट नतिजा देखिँदा प्रशंसामा प्रयोग हुन्छ।',
+        distractors: [5, 3, 12]
+      }
+    };
+
+    // 100 natural Japanese sentences cycling cleanly across all 26 adverbs
+    // Format: [targetId, contextTag, sentenceWithBlank, nepaliTranslation]
+    const RAW_QUESTIONS = [
+      [1, '旅行・天気', 'せっかく予約(よやく)したのに、（　　）その日は台風(たいふう)が直撃(ちょくげき)してしまった。', 'धेरै मेहनत गरेर बुक गरेको थिएँ, तर दुर्भाग्यवश त्यो दिन आँधीबेहरी सिधै ठोक्कियो।'],
+      [2, 'ビジネス', '失敗(しっぱい)するリスクが高(たか)いと分(わ)かっていたが、彼(かれ)は（　　）新(あたら)しい市場(しじょう)に挑戦(ちょうせん)した。', 'असफल हुने जोखिम उच्च छ भन्ने थाहा हुँदाहुँदै पनि उनले हिम्मत गरेर नयाँ बजारमा चुनौती स्वीकारे।'],
+      [3, '仕事・分析', '二(ふた)つの資料(しりょう)を並(なら)べると、数字(すうじ)の食(く)い違(ちが)いは（　　）不自然(ふしぜん)だった。', 'दुईवटा कागजात सँगै राखेर हेर्दा अङ्कको भिन्नता स्पष्ट रूपमा अस्वाभाविक थियो।'],
+      [4, '案内・手続き', '当日(とうじつ)は混雑(こんざつ)が予想(よそう)されるため、（　　）オンラインで手続(てつづ)きを済(す)ませてください。', 'कार्यक्रमको दिन भीडभाड हुने अनुमान भएकाले पहिले नै अनलाइनबाट प्रक्रिया पूरा गर्नुहोस्।'],
+      [5, '読書・日常', '難(むずか)しそうな専門書(せんもんしょ)だったが、読(よ)み始(はじ)めてみると（　　）分(わ)かりやすかった。', 'गाह्रो होला जस्तो लागेको विषयगत किताब थियो, तर पढ्न थालेपछि सोचेभन्दा सजिलै बुझिने रहेछ।'],
+      [6, '会話・マナー', '初対面(しょたいめん)なのに（　　）年収(ねんしゅう)を聞(き)かれて、返事(へんじ)に困(こま)ってしまった。', 'पहिलो भेटमै एक्कासि वार्षिक आम्दानी सोधिएर जवाफ दिन अप्ठ्यारो पर्‍यो।'],
+      [7, '技術・未来', '今(いま)はまだ技術(ぎじゅつ)が未熟(みじゅく)だが、（　　）実用化(じつようか)される日(ひ)が来(く)るだろう。', 'अहिले प्रविधि अझै अपरिपक्व छ, तर कहिले न कहिले व्यावहारिक प्रयोगमा आउने दिन पक्कै आउनेछ।'],
+      [8, '職場・人間関係', '細(こま)かいミスを（　　）指摘(してき)されると、仕事(しごと)への意欲(いよく)が下(さ)がってしまう。', 'सानातिना गल्ती एउटा-एउटा गरी औँल्याइँदा कामप्रतिको उत्साह घट्छ।'],
+      [9, '季節・自然', '朝晩(あさばん)の冷(ひ)え込(こ)みが厳(きび)しくなり、山(やま)の紅葉(こうよう)が（　　）鮮(あざ)やかになった。', 'बिहान-बेलुकाको चिसो बढेसँगै पहाडको पातको रङ अझ धेरै चम्किलो भयो।'],
+      [10, '執筆・仕事', '締(し)め切(き)りが迫(せま)っていたので、残(のこ)りの章(しょう)を明(あ)け方(がた)まで（　　）書(か)き上(あ)げた。', 'समयसीमा नजिकिएकाले बाँकी अध्याय बिहान उज्यालो नहुञ्जेल एकै पटकमा लेखेर सिध्याएँ।'],
+      [11, 'スポーツ', '合図(あいず)の笛(ふえ)が鳴(な)ると、スタートラインの選手(せんしゅ)たちが（　　）駆(か)け出(だ)した。', 'सङ्केतको सिट्ठी बज्नेबित्तिकै सुरुवाती रेखाका खेलाडीहरू सबै जना एकैसाथ दौडिए।'],
+      [12, '感情・努力', '長年(ながねん)努力(どりょく)を重(かさ)ねてきただけに、優勝(ゆうしょう)した喜(よろこ)びは（　　）大(おお)きかった。', 'धेरै वर्षदेखि निरन्तर मेहनत गरेकाले विजेता हुँदाको खुसी झन् बढी ठूलो थियो।'],
+      [13, '日常・疑問', '鍵(かぎ)をかけたはずなのに、（　　）誰(だれ)が窓(まど)を開(あ)けたのだろうか。', 'ताल्चा लगाएको हुनुपर्ने हो, आखिर कसले झ्याल खोलेको होला त?'],
+      [14, '日常・時間', '本(ほん)に夢中(むちゅう)になっていたら、（　　）外(そと)が真(ま)っ暗(くら)になっていた。', 'किताबमा मग्न भएर बस्दा थाहै नपाई बाहिर पूरै अँध्यारो भइसकेको रहेछ।'],
+      [15, '心境・助言', '終(お)わった失敗(しっぱい)を（　　）悔(く)やんでいても、前(まえ)には進(すす)めない。', 'सकिसकेको गल्तीलाई सधैँभरि पछुतो मानेर बसे पनि अगाडि बढ्न सकिँदैन।'],
+      [16, '食事・感想', '話題(わだい)のラーメン屋(や)に行(い)ってみたが、スープのコクが（　　）だった。', 'चर्चामा रहेको रामेन पसलमा गएर हेरेँ, तर झोलको स्वाद अलि नपुगेको जस्तो लाग्यो।'],
+      [17, '企画・評価', '企画案(きかくあん)の構成(こうせい)は整(ととの)っているが、独自性(どくじせい)の面(めん)で（　　）説得力(せっとくりょく)に欠(か)ける。', 'योजनाको संरचना मिलेको छ, तर मौलिकताको पक्षमा अझै अलिकति विश्वसनीयता कम छ।'],
+      [18, '開店・行事', '半年間(はんとしかん)の準備期間(じゅんびきかん)を経(へ)て、（　　）来週(らいしゅう)から新店舗(しんてんぽ)がオープンする。', 'छ महिनाको तयारी अवधि पार गरेर अन्ततः अर्को हप्तादेखि नयाँ पसल खुल्दैछ।'],
+      [19, '教育・比喩', '駅前(えきまえ)の図書館(としょかん)は、地域(ちいき)の学生(がくせい)にとって（　　）第二(だいに)の勉強部屋(べんきょうべや)だ。', 'स्टेसनअगाडिको पुस्तकालय स्थानीय विद्यार्थीहरूका लागि भन्नुपर्दा दोस्रो अध्ययन कोठा नै हो।'],
+      [20, '社会・信頼', '一度(いちど)失(うしな)った信用(しんよう)は、完全(かんぜん)に元(もと)へ戻(もど)らないまま（　　）残(のこ)ることもある。', 'एकपटक गुमेको विश्वास पूर्ण रूपमा पहिले जस्तो नफर्की स्थायी रूपमा असर रहिरहन पनि सक्छ।'],
+      [21, '交通・予定', 'この渋滞(じゅうたい)の具合(ぐあい)だと、会場(かいじょう)に着(つ)くのは（　　）開演後(かいえんご)になるだろう。', 'यो ट्राफिक जामको अवस्था हेर्दा कार्यक्रमस्थल पुग्दा सम्भवतः कार्यक्रम सुरु भइसकेको हुनेछ।'],
+      [22, '健康・生活', '良(よ)かれと思(おも)って夜遅(よるおそ)くまで運動(うんどう)したら、（　　）眠(ねむ)れなくなってしまった。', 'राम्रो होला भनेर राति अबेरसम्म व्यायाम गरेँ, तर उल्टो निद्रा नै नलाग्ने भयो।'],
+      [23, '歴史・地域', 'この静(しず)かな港町(みなとまち)は、（　　）外国(がいこく)との貿易(ぼうえき)で大変(たいへん)栄(さか)えていたそうだ。', 'यो शान्त बन्दरगाह सहर पहिले विदेशी व्यापारका कारण निकै समृद्ध थियो रे।'],
+      [24, 'ビジネス・仮定', '（　　）予算(よさん)が削減(さくげん)されたとしても、品質(ひんしつ)だけは落(お)としたくない。', 'मानौँ बजेट कटौती भयो भने पनि गुणस्तरचाहिँ घटाउन चाहन्न।'],
+      [25, '事務・確認', '入力(にゅうりょく)ミスがないか、提出(ていしゅつ)する前(まえ)に（　　）確認(かくにん)してください。', 'टाइपिङ गल्ती छ कि छैन भनेर बुझाउनुअघि फेरि एकपटक जाँच गर्नुहोस्।'],
+      [26, '評価・賞賛', 'プロとして長年(ながねん)活躍(かつやく)しているだけあって、（　　）対応(たいおう)が落(お)ち着(つ)いている。', 'लामो समयदेखि व्यावसायिक रूपमा सक्रिय भएकाले अपेक्षा गरे अनुसार नै उहाँको व्यवहार शान्त र सन्तुलित छ।'],
+
+      [1, '店舗・接客', 'お探(さが)しのサイズですが、（　　）ただいま在庫(ざいこ)を切(き)らしております。', 'तपाईंले खोज्नुभएको साइज दुर्भाग्यवश अहिले स्टकमा सकिएको छ।'],
+      [2, '表現・議論', '誤解(ごかい)を招(まね)くかもしれないが、今日(きょう)は（　　）厳(きび)しい意見(いけん)を伝(つた)えたい。', 'गलतफहमी हुन सक्छ, तैपनि आज म हिम्मत गरेर कडा विचार राख्न चाहन्छु।'],
+      [3, 'ニュース', '防犯(ぼうはん)カメラの映像(えいぞう)から、侵入(しんにゅう)した経路(けいろ)は（　　）特定(とくてい)できた。', 'सुरक्षा क्यामेराको फुटेजबाट भित्र पसेको बाटो स्पष्ट रूपमा पहिचान गर्न सकियो।'],
+      [4, '会議・準備', '会議(かいぎ)をスムーズに進(すす)めるため、議題(ぎだい)を（　　）共有(きょうゆう)しておこう。', 'बैठक सहज रूपमा अघि बढाउन एजेन्डा पहिले नै साझा गरेर राखौँ।'],
+      [5, '人間関係', '口数(くちかず)が少(すく)なくて怖(こわ)い人(ひと)かと思(おも)ったら、話(はな)すと（　　）冗談(じょうだん)好(ず)きだった。', 'कम बोल्ने भएकाले कडा मान्छे होला सोचेको थिएँ, तर कुरा गर्दा सोचेभन्दा रमाइलो र ठट्टा मन पराउने रहेछन्।'],
+      [6, '天候・自然', 'さっきまで晴(は)れていたのに、（　　）大粒(おおつぶ)の雨(あめ)が降(ふ)り出(だ)した。', 'एकछिनअघिसम्म घाम लागिरहेको थियो, एक्कासि ठूला थोपाको पानी पर्न थाल्यो।'],
+      [7, '進路・計画', '今(いま)は実家(じっか)に住(す)んでいるが、（　　）職場(しょくば)の近(ちか)くで一人暮(ひとりぐ)らしをしたい。', 'अहिले आमाबुबाको घरमा बसिरहेको छु, तर कहिले न कहिले कार्यालय नजिक एक्लै बस्न चाहन्छु।'],
+      [8, '生活・習慣', '買(か)い物(もの)のたびにレシートを（　　）家計簿(かけいぼ)に貼(は)るのは続(つづ)かなかった。', 'किनमेल पिच्छे बिल एउटा-एउटा गरी घरखर्च खातामा टाँस्ने बानी टिक्न सकेन।'],
+      [9, '成長・音楽', '毎日(まいにち)の発声(はっせい)練習(れんしゅう)を続(つづ)けた結果(けっか)、歌声(うたごえ)が（　　）力強(ちからづよ)くなった。', 'दैनिक स्वर अभ्यास निरन्तर गरेकाले गीत गाउने आवाज अझ धेरै शक्तिशाली भयो।'],
+      [10, '経済・変化', '新製品(しんせいひん)がテレビで紹介(しょうかい)されると、注文(ちゅうもん)が（　　）十倍(じゅうばい)に増(ふ)えた。', 'नयाँ उत्पादन टिभीमा देखाइएपछि अर्डर एकै पटकमा दस गुणा बढ्यो।'],
+      [11, '災害・避難', '緊急(きんきゅう)速報(そくほう)が鳴(な)り響(ひび)き、乗客(じょうきゃく)が（　　）画面(がめん)を見(み)つめた。', 'आपत्कालीन सूचना बजेपछि यात्रुहरूले सबै जना एकैसाथ स्क्रिनतिर हेरे।'],
+      [12, '国際・関係', '直接(ちょくせつ)会(あ)って対話(たいわ)したことで、両国(りょうこく)の信頼(しんらい)関係(かんけい)は（　　）深(ふか)まった。', 'प्रत्यक्ष भेटेर संवाद गरेकाले दुई देशबीचको विश्वासको सम्बन्ध झन् बढी गहिरियो।'],
+      [13, 'IT・トラブル', '再起動(さいきどう)しても直(なお)らないなんて、（　　）どこに原因(げんいん)があるんだろう。', 'रिस्टार्ट गर्दा पनि ठिक नहुने, आखिर समस्याको कारण कहाँ रहेछ त?'],
+      [14, '成長・家族', '忙(いそが)しく過(す)ごしているうちに、（　　）甥(おい)が中学生(ちゅうがくせい)になっていた。', 'व्यस्त दिनचर्यामा बित्दै जाँदा थाहै नपाई भतिजो माध्यमिक विद्यालयको विद्यार्थी भइसकेछ।'],
+      [15, '友情・記憶', '離(はな)れた街(まち)に引(ひ)っ越(こ)しても、学生時代(がくせいじだい)の思い出(おもいで)は（　　）色(いろ)あせない。', 'टाढाको सहरमा सरे पनि विद्यार्थी जीवनका सम्झनाहरू सधैँभरि फिका हुँदैनन्।'],
+      [16, '映画・感想', '映像(えいぞう)は迫力(はくりょく)があったけれど、物語(ものがたり)の結末(けつまつ)が（　　）納得(なっとく)できなかった。', 'दृश्य प्रभावशाली थियो, तर कथाको अन्त्य अलि चित्तबुझ्दो भएन।'],
+      [17, '研究・報告', '仮説(かせつ)としては面白(おもしろ)いが、裏付(うらづ)けとなるデータが（　　）不足(ふそく)している。', 'परिकल्पनाका रूपमा रोचक छ, तर पुष्टि गर्ने तथ्याङ्क अझै अलिकति अपुग छ।'],
+      [18, 'スポーツ', '長(なが)いリハビリを終(お)え、（　　）今週末(こんしゅうまつ)の公式戦(こうしきせん)に復帰(ふっき)する。', 'लामो पुनर्स्थापना अभ्यास सकेर अन्ततः यही सप्ताहान्तको आधिकारिक खेलमा फर्कँदैछन्।'],
+      [19, '組織・役割', '通訳(つうやく)は単(たん)なる言葉(ことば)の変換(へんかん)ではなく、（　　）文化(ぶんか)の架(か)け橋(はし)だ。', 'दोभाषे केवल शब्द रूपान्तरण गर्ने काम होइन, भन्नुपर्दा संस्कृतिको पुल नै हो।'],
+      [20, '環境・自然', '一度(いちど)絶滅(ぜつめつ)した種(しゅ)は、どれほど資金(しきん)をかけても（　　）戻(もど)らない。', 'एकपटक लोप भएको प्रजाति जतिसुकै पैसा खर्च गरे पनि स्थायी रूपमा फर्केर आउँदैन।'],
+      [21, '天気・予測', '湿度(しつど)が急(きゅう)に上(あ)がってきたので、夕方(ゆうがた)には（　　）雷雨(らいう)になるだろう。', 'आर्द्रता अचानक बढेकाले साँझतिर सम्भवतः चट्याङसहितको वर्षा हुनेछ।'],
+      [22, '教育・子育て', '厳(きび)しく管理(かんり)しすぎると、子(こ)どもの自主性(じしゅせい)を（　　）奪(うば)ってしまうことがある。', 'अत्यधिक कडा नियन्त्रण गर्दा बालबालिकाको आत्मनिर्भरता उल्टो खोसिन सक्छ।'],
+      [23, '建築・記憶', '駅(えき)の北口(きたぐち)には、（　　）古(ふる)い木造(もくぞう)の映画館(えいがかん)が建(た)っていた。', 'स्टेसनको उत्तरी द्वारनिर पहिले पुरानो काठको सिनेमा हल उभिएको थियो।'],
+      [24, '契約・試用', '本契約(ほんけいやく)の前(まえ)に、一(いっ)か月(げつ)だけ（　　）運用(うんよう)して様子(ようす)を見(み)よう。', 'अन्तिम सम्झौताअघि एक महिना मात्र अस्थायी रूपमा सञ्चालन गरेर अवस्था हेरौँ।'],
+      [25, '連絡・案内', '日程(にってい)が確定(かくてい)次第(しだい)、関係者(かんけいしゃ)の皆(みな)様(さま)へ（　　）ご連絡(れんらく)いたします。', 'मिति निश्चित हुनेबित्तिकै सम्बन्धित सबैलाई फेरि जानकारी गराउनेछौँ।'],
+      [26, '料理・評判', '老舗(しにせ)の旅館(りょかん)だけあって、（　　）季節(きせつ)の食材(しょくざい)の生(い)かし方(かた)が絶妙(ぜつみょう)だ。', 'पुरानो र प्रतिष्ठित सराय भएकाले अपेक्षा गरे अनुसार नै मौसमी सामग्रीको प्रयोग उत्कृष्ट छ।'],
+
+      [1, '連絡・都合', 'ご招待(しょうたい)ありがとうございます。ただ、（　　）その日は出張(しゅっちょう)と重(かさ)なっております。', 'निमन्त्रणाका लागि धन्यवाद। तर दुर्भाग्यवश त्यो दिन मेरो व्यावसायिक भ्रमण परेको छ।'],
+      [2, 'デザイン', '流行(りゅうこう)の派手(はで)な色(いろ)を避(さ)け、今回(こんかい)は（　　）白黒(しろくろ)だけで構成(こうせい)した。', 'प्रचलित चम्किला रङ छाडेर यसपटक जानीजानी कालो र सेतो मात्र प्रयोग गरियो।'],
+      [3, '体調・観察', '昨日(きのう)まで疲(つか)れた顔(かお)をしていたが、今朝(けさ)は（　　）元気(げんき)そうに見える。', 'हिजोसम्म थकित अनुहार देखिन्थ्यो, तर आज बिहान स्पष्ट रूपमा फुर्तिलो देखिनुहुन्छ।'],
+      [4, '予約・飲食', '人気(にんき)の個室(こしつ)なので、（　　）一週間前(いっしゅうかんまえ)までに予約(よやく)しておくといい。', 'लोकप्रिय निजी कोठा भएकाले पहिले नै एक हप्ताअगाडि बुक गरिराख्दा राम्रो हुन्छ।'],
+      [5, '調理・家事', '手順(てじゅん)が多(おお)そうに見(み)えたが、作(つく)ってみると（　　）三十分(さんじゅっぷん)で完成(かんせい)した。', 'चरणहरू धेरै होलान् जस्तो देखिएको थियो, तर बनाउँदा सोचेभन्दा छिट्टै तीस मिनेटमै तयार भयो।'],
+      [6, '電話・会話', '名乗(なの)りもせずに（　　）要件(ようけん)だけ早口(はやくち)で話(はな)されて驚(おどろ)いた。', 'आफ्नो परिचय नै नदिई एक्कासि कामको कुरा मात्र छिटोछिटो भनिएकाले अचम्म लाग्यो।'],
+      [7, '言語・学習', '最初(さいしょ)は敬語(けいご)が難(むずか)しく感(かん)じるが、（　　）自然(しぜん)に口(くち)から出(で)るようになる。', 'सुरुमा आदरार्थी भाषा गाह्रो लाग्छ, तर कहिले न कहिले स्वाभाविक रूपमा मुखबाट निस्कन थाल्छ।'],
+      [8, '上司・職場', '外出(がいしゅつ)のたびに上司(じょうし)へ（　　）許可(きょか)を取(と)る規則(きそく)が見直(みなお)された。', 'बाहिर निस्कने पिच्छे हाकिमसँग एउटा-एउटा गरी अनुमति लिनुपर्ने नियम पुनरावलोकन गरियो।'],
+      [9, '夜景・風景', '展望台(てんぼうだい)から見(み)る夜景(やけい)は、空(そら)が澄(す)んだ冬(ふゆ)のほうが（　　）美(うつく)しい。', 'भ्यू टावरबाट देखिने रात्रिकालीन दृश्य आकाश सफा हुने हिउँदमा अझ धेरै सुन्दर हुन्छ।'],
+      [10, '読書・趣味', '続きが気(き)になりすぎて、上下巻(じょうげかん)を週末(しゅうまつ)のうちに（　　）読(よ)み終(お)えた。', 'अगाडि के हुन्छ भन्ने उत्सुकताले दुवै भाग सप्ताहान्तमै एकै पटकमा पढेर सिध्याएँ।'],
+      [11, '自然・動物', '鐘(かね)の音(ね)が響(ひび)くと、広場(ひろば)にいた鳩(はと)が（　　）空(そら)へ飛(と)び立(た)った。', 'घण्टीको आवाज गुन्जिनेबित्तिकै चोकमा रहेका परेवाहरू सबै एकैसाथ आकाशमा उडे।'],
+      [12, '意識・安全', '近所(きんじょ)で事故(じこ)が起(お)きたことをきっかけに、防災(ぼうさい)意識(いしき)が（　　）高(たか)まった。', 'छिमेकमा दुर्घटना भएपछि विपद् सचेतना झन् बढी बढ्यो।'],
+      [13, 'ミステリー', '誰(だれ)にも教(おし)えていない住所(じゅうしょ)を、（　　）どうやって知(し)ったのだろうか。', 'कसैलाई नबताएको ठेगाना आखिर कसरी थाहा पाएका होलान् त?'],
+      [14, '季節・日常', '厚手(あつで)のコートをしまわないうちに、（　　）梅雨(つゆ)の季節(きせつ)になっていた。', 'बाक्लो कोट थन्क्याउन नपाउँदै थाहै नपाई वर्षायाम सुरु भइसकेको रहेछ।'],
+      [15, '感謝・言葉', '困(こま)ったときに助(たす)けてもらった恩(おん)は、（　　）忘(わす)れることはない。', 'अप्ठ्यारो परेको बेला पाएको सहयोगको गुन सधैँभरि बिर्सनेछैन।'],
+      [16, '音楽・ライブ', '会場(かいじょう)の音響(おんきょう)バランスのせいか、ボーカルの声(こえ)が（　　）聞(き)き取(と)りにくかった。', 'हलको ध्वनि सन्तुलनले गर्दा होला, गायकको स्वर अलि स्पष्ट सुनिन गाह्रो भयो।'],
+      [17, '接客・印象', '説明(せつめい)は丁寧(ていねい)だったが、肝心(かんじん)な料金(りょうきん)体系(たいけい)が（　　）分(わ)かりにくかった。', 'व्याख्या विनम्र थियो, तर मुख्य शुल्क प्रणाली अझै अलिकति बुझ्न गाह्रो रह्यो।'],
+      [18, '試験・挑戦', '一年間(いちねんかん)勉強(べんきょう)を積(つ)み重(かさ)ねて、（　　）明日(あす)が本試験(ほんしけん)の当日(とうじつ)だ。', 'एक वर्षसम्म निरन्तर अध्ययन गरेर अन्ततः भोलि मुख्य परीक्षाको दिन आइपुगेको छ।'],
+      [19, '科学・説明', '睡眠(すいみん)は脳(のう)にとって、情報(じょうほう)を整理(せいり)するための（　　）メンテナンス時間(じかん)だ。', 'निद्रा मस्तिष्कका लागि सूचना व्यवस्थित गर्ने भन्नुपर्दा मर्मत समय नै हो।'],
+      [20, '文化・記録', 'デジタル化(か)によって、劣化(れっか)しやすい古文書(こもんじょ)を（　　）保存(ほぞん)する道(みち)が開(ひら)けた。', 'डिजिटलीकरणले गर्दा बिग्रन सक्ने पुराना अभिलेख स्थायी रूपमा सुरक्षित राख्ने बाटो खुल्यो।'],
+      [21, '経済・見通し', '原材料費(げんざいりょうひ)の上昇(じょうしょう)が続(つづ)けば、来月(らいげつ)には（　　）値上(ねあ)げが避(さ)けられない。', 'कच्चा पदार्थको मूल्य वृद्धि जारी रहे अर्को महिना सम्भवतः मूल्य बढाउनु अपरिहार्य हुनेछ।'],
+      [22, '仕事・効率', '急(いそ)いで確認(かくにん)を省(はぶ)いたせいで、後(あと)から修正(しゅうせい)が増(ふ)え（　　）時間(じかん)がかかった。', 'हतारमा जाँच छाडेकाले पछि सच्याउने काम बढेर उल्टो धेरै समय लाग्यो।'],
+      [23, 'スポーツ', '彼(かれ)は（　　）日本代表(にほんだいひょう)のキャプテンとして国際大会(こくさいたいかい)に出場(しゅつじょう)していた。', 'उनी पहिले राष्ट्रिय टोलीको कप्तानका रूपमा अन्तर्राष्ट्रिय प्रतियोगितामा सहभागी थिए।'],
+      [24, '議論・想定', '（　　）計画(けいかく)が遅(おく)れた場合(ばあい)に備(そな)えて、代替案(だいたいあん)も用意(ようい)しておきたい。', 'मानौँ योजना ढिला भयो भने त्यसका लागि वैकल्पिक योजना पनि तयार राख्न चाहन्छु।'],
+      [25, '行政・申請', '書類(しょるい)に不備(ふび)が見(み)つかったため、来週中(らいしゅうちゅう)に（　　）提出(ていしゅつ)する必要(ひつよう)がある。', 'कागजातमा कमीकमजोरी भेटिएकाले अर्को हप्ताभित्र फेरि बुझाउन आवश्यक छ।'],
+      [26, '語学・評価', '現地(げんち)で十年(じゅうねん)暮(く)らしていただけあって、（　　）表現(ひょうげん)が自然(しぜん)だ。', 'त्यहाँ दस वर्ष बसेकाले अपेक्षा गरे अनुसार नै उहाँको अभिव्यक्ति स्वाभाविक छ।'],
+
+      [1, '面会・受付', '担当(たんとう)の佐藤(さとう)は、（　　）ただいま別(べつ)の会議(かいぎ)に出席(しゅっせき)しております。', 'सम्बन्धित कर्मचारी सातो दुर्भाग्यवश अहिले अर्को बैठकमा सहभागी हुनुहुन्छ।'],
+      [2, '生き方', '安定(あんてい)した大企業(だいきぎょう)を辞(や)め、彼(かれ)は（　　）地方(ちほう)で農業(のうぎょう)を始(はじ)める道(みち)を選(えら)んだ。', 'स्थिर ठूलो कम्पनी छाडेर उनले हिम्मत गरेर ग्रामीण क्षेत्रमा कृषि सुरु गर्ने बाटो रोजे।'],
+      [3, '比較・検証', '対策(たいさく)を導入(どうにゅう)する前後(ぜんご)で、事故(じこ)の件数(けんすう)は（　　）減少(げんしょう)している。', 'उपाय लागू गर्नुअघि र पछिको तुलनामा दुर्घटनाको सङ्ख्या स्पष्ट रूपमा घटेको छ।'],
+      [4, 'マナー・連絡', '遅刻(ちこく)しそうなときは、直前(ちょくぜん)ではなく（　　）一本(いっぽん)連絡(れんらく)を入(い)れてほしい。', 'ढिला हुने जस्तो लागे ठ्याक्कै अन्तिम समयमा होइन, पहिले नै एक कल खबर गरिदिनुहोस्।'],
+      [5, '旅行・発見', '観光地(かんこうち)から少(すこ)し離(はな)れた路地(ろじ)のほうが、（　　）静(しず)かで趣(おもむき)があった。', 'पर्यटकीय क्षेत्रबाट अलिकति परको गल्ली सोचेभन्दा शान्त र आकर्षक रहेछ।'],
+      [6, '会話・反応', '冗談(じょうだん)のつもりだったのに、（　　）真顔(まがお)で反論(はんろん)されて焦(あせ)った。', 'ठट्टा गर्ने सोच थियो, तर एक्कासि गम्भीर अनुहारले प्रतिवाद गरिँदा अत्तालिएँ।'],
+      [7, '環境・社会', '紙(かみ)の伝票(でんぴょう)もまだ残(のこ)っているが、（　　）すべて電子化(でんしか)されるだろう。', 'कागजी रसिद अझै बाँकी छन्, तर कहिले न कहिले सबै डिजिटल हुनेछन्।'],
+      [8, '心理・日常', '他人(たにん)の評価(ひょうか)を（　　）気(き)にしていたら、自分(じぶん)のペースで生(い)きられない。', 'अरूको मूल्याङ्कनलाई हरेक कुरामा चिन्ता गर्दै बसे आफ्नै गतिमा बाँच्न सकिँदैन।'],
+      [9, '会話・雰囲気', '共通(きょうつう)の趣味(しゅみ)が見(み)つかった途端(とたん)、食卓(しょくたく)の会話(かいわ)が（　　）弾(はず)んだ。', 'समान रुचि भेटिनेबित्तिकै खाना खाने टेबुलको कुराकानी अझ धेरै रमाइलो भयो।'],
+      [10, '片付け・家事', '連休(れんきゅう)の初日(しょにち)に、たまった洗濯物(せんたくもの)と掃除(そうじ)を（　　）片付(かたづ)けた。', 'लगातार बिदाको पहिलो दिनमै थुप्रिएको लुगा धुने र सफाइको काम एकै पटकमा सिध्याएँ।'],
+      [11, '舞台・観客', '幕(まく)が下(お)りると、客席(きゃくせき)から（　　）温(あたた)かい拍手(はくしゅ)が沸(わ)き起(お)こった。', 'पर्दा झर्नेबित्तिकै दर्शकदीर्घाबाट सबै जना एकैसाथ न्यानो ताली गुन्जियो।'],
+      [12, '学び・価値', '失敗(しっぱい)の経験(けいけん)があるからこそ、成功(せいこう)したときの価値(かち)を（　　）実感(じっかん)できる。', 'असफलताको अनुभव भएकैले सफलताको मूल्य झन् बढी महसुस गर्न सकिन्छ।'],
+      [13, '日常・疑問', 'いつも几帳面(きちょうめん)な彼(かれ)が連絡(れんらく)なしで休(やす)むなんて、（　　）何(なに)があったのだろう。', 'सधैँ समयनिष्ठ हुने उनी खबरै नगरी बिदा बस्नु, आखिर के भएको होला त?'],
+      [14, '習慣・変化', '毎日(まいにち)十五分(じゅうごふん)だけ歩(ある)いていたら、（　　）駅(えき)までの坂道(さかみち)が楽(らく)になっていた。', 'दैनिक पन्ध्र मिनेट मात्र हिँड्दा थाहै नपाई स्टेसनसम्मको उकालो बाटो सजिलो भइसकेछ।'],
+      [15, '願望・日常', 'この穏(おだ)やかな海辺(うみべ)の景色(けしき)を、（　　）眺(なが)めていたい気分(きぶん)だ。', 'यो शान्त समुद्रकिनारको दृश्य सधैँभरि हेरिरहन मन लागेको छ।'],
+      [16, '写真・趣味', '逆光(ぎゃっこう)のせいで人物(じんぶつ)の表情(ひょうじょう)が暗(くら)く写(うつ)り、出来栄(できば)えは（　　）だった。', 'उल्टो प्रकाशले गर्दा व्यक्तिको अनुहार अँध्यारो आयो र तस्बिरको नतिजा अलि नपुगेको जस्तो भयो।'],
+      [17, '発表・評価', '声(こえ)ははっきりしていたが、結論(けつろん)の示(しめ)し方(かた)が（　　）弱(よわ)かった。', 'आवाज स्पष्ट थियो, तर निष्कर्ष प्रस्तुत गर्ने तरिका अझै अलिकति कमजोर रह्यो।'],
+      [18, '映画・公開', '制作(せいさく)発表(はっぴょう)から二年(にねん)待(ま)って、（　　）来月(らいげつ)から全国(ぜんこく)で公開(こうかい)される。', 'निर्माण घोषणापछि दुई वर्ष पर्खेर अन्ततः अर्को महिनादेखि देशभरि प्रदर्शन हुँदैछ।'],
+      [19, '日常・比喩', '通勤(つうきん)の三十分(さんじゅっぷん)は、私(わたし)にとって頭(あたま)を切(き)り替(か)える（　　）準備運動(じゅんびうんどう)だ。', 'कार्यालय आउजाउको तीस मिनेट मेरा लागि दिमाग ताजा बनाउने भन्नुपर्दा पूर्वतयारी व्यायाम नै हो।'],
+      [21, '予定・見込み', 'この進(すす)み具合(ぐあい)なら、夕方(ゆうがた)五時(ごじ)までには（　　）作業(さぎょう)が終(お)わるだろう。', 'यो कामको गति हेर्दा बेलुका पाँच बजेसम्ममा सम्भवतः काम सकिनेछ।'],
+      [25, '確認・案内', 'お手数(てすう)をおかけしますが、添付(てんぷ)の契約書(けいやくしょ)を（　　）ご確認(かくにん)ください。', 'असुविधाका लागि क्षमाप्रार्थी छौँ, संलग्न सम्झौतापत्र फेरि एकपटक जाँच गरिदिनुहोस्।'],
+      [26, '賞賛・仕事', '長年(ながねん)現場(げんば)を任(まか)されてきただけあって、（　　）トラブル時(じ)の判断(はんだん)が早(はや)い。', 'लामो समयदेखि कार्यस्थल सम्हालेकाले अपेक्षा गरे अनुसार नै समस्या पर्दा उहाँको निर्णय छिटो छ।']
+    ];
+
+    // Fisher-Yates shuffle helper for unbiased randomization
+    function shuffleArray(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Build all 100 questions with balanced, randomized A/B/C/D answer slots (25 each)
+    function buildQuestions() {
+      const slotDeck = [];
+      for (let i = 0; i < RAW_QUESTIONS.length; i++) {
+        slotDeck.push(i % 4);
+      }
+      const balancedSlots = shuffleArray(slotDeck);
+
+      return RAW_QUESTIONS.map((item, idx) => {
+        const [targetId, tag, sentence, nepali] = item;
+        const target = ADVERBS[targetId];
+        const shuffledDistractors = shuffleArray(target.distractors).map(id => ADVERBS[id]);
+        const answerSlot = balancedSlots[idx];
+        const options = [...shuffledDistractors];
+        options.splice(answerSlot, 0, target);
+        return {
+          number: idx + 1,
+          targetId,
+          tag,
+          sentence,
+          nepali,
+          options,
+          correctId: targetId
+        };
+      });
+    }
+
+    const ALL_QUESTIONS = buildQuestions();
+
+    const state = {
+      order: ALL_QUESTIONS.map((_, i) => i),
+      cursor: 0,
+      answers: {},
+      showFurigana: true,
+      filterId: 'ALL'
+    };
+
+    // Strip furigana inside parentheses when Furigana toggle is OFF,
+    // or render proper <ruby><rt> annotations directly above kanji when ON.
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function formatJapanese(text) {
+      const escaped = escapeHtml(text);
+      if (!state.showFurigana) {
+        return escaped.replace(/\([ぁ-んァ-ンー]+\)/g, '');
+      }
+      // Match kanji (plus iteration mark 々) immediately followed by (kana)
+      return escaped.replace(
+        /([一-龠々]+)\(([ぁ-んァ-ンー]+)\)/g,
+        '<ruby class="mx-[0.5px]">$1<rt class="text-[0.58em] font-normal text-slate-500 select-none leading-none">$2</rt></ruby>'
+      );
+    }
+
+    // Populate filter dropdown and 26-adverb reference panel
+    function initReferenceUI() {
+      const filterEl = document.getElementById('adverbFilter');
+      const glossaryGrid = document.getElementById('glossaryGrid');
+
+      Object.values(ADVERBS).forEach(adv => {
+        const opt = document.createElement('option');
+        opt.value = String(adv.id);
+        opt.textContent = `${adv.id}. ${adv.reading} — ${adv.en}`;
+        filterEl.appendChild(opt);
+
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-indigo-50/40 transition cursor-pointer';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-jp font-bold text-sm text-slate-900">${adv.id}. ${formatJapanese(adv.label)}</span>
+            <span class="text-[11px] text-slate-500">${adv.reading}</span>
+          </div>
+          <div class="text-xs text-indigo-700 font-medium mt-0.5">${adv.en}</div>
+          <div class="font-ne text-xs text-slate-700 mt-1">${adv.ne}</div>
+        `;
+        card.addEventListener('click', () => {
+          filterEl.value = String(adv.id);
+          applyFilter(String(adv.id));
+          document.getElementById('glossaryPanel').classList.add('hidden');
+        });
+        glossaryGrid.appendChild(card);
+      });
+    }
+
+    function applyFilter(filterVal) {
+      state.filterId = filterVal;
+      if (filterVal === 'ALL') {
+        state.order = ALL_QUESTIONS.map((_, i) => i);
+      } else if (filterVal === 'MISSED') {
+        const missed = ALL_QUESTIONS
+          .map((q, idx) => ({ q, idx }))
+          .filter(({ q }) => state.answers[q.number] !== q.correctId)
+          .map(({ idx }) => idx);
+        state.order = missed.length ? missed : ALL_QUESTIONS.map((_, i) => i);
+      } else {
+        const num = Number(filterVal);
+        state.order = ALL_QUESTIONS
+          .map((q, idx) => ({ q, idx }))
+          .filter(({ q }) => q.targetId === num)
+          .map(({ idx }) => idx);
+      }
+      state.cursor = 0;
+      document.getElementById('summaryCard').classList.add('hidden');
+      document.getElementById('quizCard').classList.remove('hidden');
+      render();
+    }
+
+    function updateScoreStats() {
+      let correct = 0;
+      let wrong = 0;
+      Object.entries(state.answers).forEach(([qNum, chosenId]) => {
+        const q = ALL_QUESTIONS[Number(qNum) - 1];
+        if (!q) return;
+        if (chosenId === q.correctId) correct++;
+        else wrong++;
+      });
+
+      const totalInView = state.order.length;
+      document.getElementById('progressStat').textContent = `${state.cursor + 1} / ${totalInView}`;
+      document.getElementById('correctStat').textContent = `✓ ${correct}`;
+      document.getElementById('wrongStat').textContent = `✗ ${wrong}`;
+      const pct = totalInView > 0 ? ((state.cursor + 1) / totalInView) * 100 : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function render() {
+      const qIndex = state.order[state.cursor];
+      const q = ALL_QUESTIONS[qIndex];
+      const chosenId = state.answers[q.number];
+      const hasAnswered = chosenId !== undefined;
+
+      document.getElementById('questionBadge').textContent = `Question #${q.number} (${state.cursor + 1} of ${state.order.length})`;
+      document.getElementById('contextTag').textContent = q.tag;
+      document.getElementById('questionText').innerHTML = formatJapanese(q.sentence);
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let classes = 'w-full text-left p-4 rounded-2xl border transition flex items-center gap-3 cursor-pointer ';
+
+        if (!hasAnswered) {
+          classes += 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-900';
+        } else if (opt.id === q.correctId) {
+          classes += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+        } else if (opt.id === chosenId) {
+          classes += 'border-rose-400 bg-rose-50 text-rose-950';
+        } else {
+          classes += 'border-slate-200 bg-slate-50 text-slate-500 opacity-80';
+        }
+
+        btn.className = classes;
+        btn.innerHTML = `
+          <span class="w-8 h-8 shrink-0 rounded-xl flex items-center justify-center text-xs font-bold border ${
+            hasAnswered && opt.id === q.correctId
+              ? 'bg-emerald-600 text-white border-emerald-600'
+              : hasAnswered && opt.id === chosenId
+              ? 'bg-rose-600 text-white border-rose-600'
+              : 'bg-slate-100 text-slate-700 border-slate-200'
+          }">${letters[i]}</span>
+          <span class="font-jp text-base sm:text-lg">${formatJapanese(opt.label)}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          if (state.answers[q.number] !== undefined) return;
+          state.answers[q.number] = opt.id;
+          render();
+        });
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      if (hasAnswered) {
+        const isCorrect = chosenId === q.correctId;
+        const correctAdv = ADVERBS[q.correctId];
+        feedbackBox.className = `rounded-2xl border p-4 sm:p-5 mb-5 transition-all ${
+          isCorrect
+            ? 'bg-emerald-50/70 border-emerald-200'
+            : 'bg-rose-50/70 border-rose-200'
+        }`;
+
+        document.getElementById('feedbackVerdict').innerHTML = isCorrect
+          ? `<span class="text-emerald-800">✓ सही उत्तर! (Correct)</span>`
+          : `<span class="text-rose-800">✗ गलत उत्तर (Incorrect)</span>`;
+
+        document.getElementById('correctAnswerPill').innerHTML = `सही उत्तर: ${formatJapanese(correctAdv.label)} (${correctAdv.ne})`;
+        document.getElementById('sentenceNepali').textContent = q.nepali;
+
+        const explContainer = document.getElementById('optionExplanations');
+        explContainer.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const isTarget = opt.id === q.correctId;
+          const row = document.createElement('div');
+          row.className = `p-3 rounded-xl border text-xs sm:text-sm font-ne ${
+            isTarget
+              ? 'bg-white border-emerald-300 text-slate-900'
+              : 'bg-white/75 border-slate-200 text-slate-700'
+          }`;
+          row.innerHTML = `
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="font-sans font-bold text-slate-800">${letters[i]}.</span>
+              <span class="font-jp font-bold text-slate-900">${formatJapanese(opt.label)}</span>
+              <span class="text-slate-600">— ${opt.ne}</span>
+              ${
+                isTarget
+                  ? '<span class="ml-auto px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">सही विकल्प</span>'
+                  : '<span class="ml-auto px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px]">यस वाक्यमा नमिल्ने</span>'
+              }
+            </div>
+            <p class="text-slate-600 leading-relaxed">${opt.usage}</p>
+          `;
+          explContainer.appendChild(row);
+        });
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = state.cursor === 0;
+      document.getElementById('nextBtn').textContent =
+        state.cursor === state.order.length - 1 ? 'Finish →' : 'Next →';
+
+      updateScoreStats();
+    }
+
+    function showSummary() {
+      let correct = 0;
+      let wrong = 0;
+      ALL_QUESTIONS.forEach(q => {
+        if (state.answers[q.number] === q.correctId) correct++;
+        else if (state.answers[q.number] !== undefined) wrong++;
+      });
+
+      document.getElementById('quizCard').classList.add('hidden');
+      document.getElementById('summaryCard').classList.remove('hidden');
+      document.getElementById('sumTotal').textContent = String(ALL_QUESTIONS.length);
+      document.getElementById('sumCorrect').textContent = String(correct);
+      document.getElementById('sumWrong').textContent = String(wrong);
+      document.getElementById('summarySubtitle').textContent =
+        `तपाईंले १०० मध्ये ${correct} वटा प्रश्न सही मिलाउनुभयो।`;
+    }
+
+    // Wire up interactive events
+    window.addEventListener('DOMContentLoaded', () => {
+      const QUIZ_PASSWORD = 'Arigatou';
+      const UNLOCK_KEY = 'n2_adverbs_quiz_unlocked';
+      const lockScreen = document.getElementById('lockScreen');
+      const appWrapper = document.getElementById('appWrapper');
+      const passwordInput = document.getElementById('passwordInput');
+      const passwordError = document.getElementById('passwordError');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+
+      function setUnlocked(unlocked) {
+        try {
+          if (unlocked) sessionStorage.setItem(UNLOCK_KEY, '1');
+          else sessionStorage.removeItem(UNLOCK_KEY);
+        } catch (_) {}
+
+        if (unlocked) {
+          lockScreen.classList.add('hidden');
+          appWrapper.classList.remove('hidden');
+          passwordError.classList.add('hidden');
+        } else {
+          appWrapper.classList.add('hidden');
+          lockScreen.classList.remove('hidden');
+          passwordInput.value = '';
+          passwordInput.type = 'password';
+          togglePasswordBtn.textContent = 'Show';
+          passwordError.classList.add('hidden');
+          passwordInput.focus();
+        }
+      }
+
+      let initiallyUnlocked = false;
+      try {
+        initiallyUnlocked = sessionStorage.getItem(UNLOCK_KEY) === '1';
+      } catch (_) {}
+      setUnlocked(initiallyUnlocked);
+
+      document.getElementById('unlockForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (passwordInput.value === QUIZ_PASSWORD) {
+          setUnlocked(true);
+        } else {
+          passwordError.classList.remove('hidden');
+          passwordInput.focus();
+          passwordInput.select();
+        }
+      });
+
+      togglePasswordBtn.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordBtn.textContent = isHidden ? 'Hide' : 'Show';
+      });
+
+      document.getElementById('lockBtn').addEventListener('click', () => {
+        setUnlocked(false);
+      });
+
+      initReferenceUI();
+
+      document.getElementById('toggleFuriganaBtn').addEventListener('click', (e) => {
+        state.showFurigana = !state.showFurigana;
+        e.currentTarget.textContent = `Furigana: ${state.showFurigana ? 'ON' : 'OFF'}`;
+        render();
+      });
+
+      document.getElementById('toggleGlossaryBtn').addEventListener('click', () => {
+        document.getElementById('glossaryPanel').classList.toggle('hidden');
+      });
+
+      document.getElementById('closeGlossaryBtn').addEventListener('click', () => {
+        document.getElementById('glossaryPanel').classList.add('hidden');
+      });
+
+      document.getElementById('adverbFilter').addEventListener('change', (e) => {
+        applyFilter(e.target.value);
+      });
+
+      document.getElementById('shuffleBtn').addEventListener('click', () => {
+        for (let i = state.order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+        }
+        ALL_QUESTIONS.forEach(q => {
+          q.options = shuffleArray(q.options);
+        });
+        state.cursor = 0;
+        render();
+      });
+
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (state.cursor > 0) {
+          state.cursor--;
+          render();
+        }
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (state.cursor < state.order.length - 1) {
+          state.cursor++;
+          render();
+        } else {
+          showSummary();
+        }
+      });
+
+      document.getElementById('jumpBtn').addEventListener('click', () => {
+        const raw = Number(document.getElementById('jumpInput').value);
+        if (!Number.isFinite(raw) || raw < 1 || raw > state.order.length) return;
+        state.cursor = Math.floor(raw) - 1;
+        render();
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        document.getElementById('confirmMessage').textContent = 'Reset all recorded answers and start from Question 1?';
+        document.getElementById('confirmBanner').classList.remove('hidden');
+      });
+
+      document.getElementById('confirmCancel').addEventListener('click', () => {
+        document.getElementById('confirmBanner').classList.add('hidden');
+      });
+
+      document.getElementById('confirmOk').addEventListener('click', () => {
+        state.answers = {};
+        document.getElementById('confirmBanner').classList.add('hidden');
+        document.getElementById('adverbFilter').value = 'ALL';
+        applyFilter('ALL');
+      });
+
+      document.getElementById('reviewMissedBtn').addEventListener('click', () => {
+        applyFilter('MISSED');
+      });
+
+      document.getElementById('restartAllBtn').addEventListener('click', () => {
+        state.answers = {};
+        document.getElementById('adverbFilter').value = 'ALL';
+        applyFilter('ALL');
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>
